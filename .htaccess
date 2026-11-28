@@ -89,6 +89,8 @@ SetEnv APP_ENV production
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^vendor/ - [F,L]
+    # اختصارات النسخة التجريبية
+    RewriteRule ^modules/?$ /pages/modules/modules.php [L,QSA]
 </IfModule>
 
 # منع تصفح المجلدات + إخفاء توقيع الخادم
