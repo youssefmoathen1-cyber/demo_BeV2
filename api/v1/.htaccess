@@ -1,0 +1,4 @@
+# api/v1/.htaccess — تمرير كل الطلبات إلى نقطة الدخول مع حفظ سلسلة الاستعلام
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,971 @@
+/* ==========================================================================
+   Be Aesthetic & Dentistry — Website Design Guidelines (2026, v9)
+   Brand override layer for the Framer landing page.
+   Palette: brown #7b553a · beige #e7c68f · sky #d2e3ed · cream #fef9f5
+            text #2f2118 · white #ffffff · success #2f6b4f · error #a12a2a
+   Type   : MF SADU only — 500 Medium for text, 400 Regular for captions
+   Layout : RTL first · Latin numerals 0-9 · corners 2px (images 4px)
+   ========================================================================== */
+
+/* ---------- 1. MF SADU (only 400 Regular + 500 Medium are allowed) ------- */
+@font-face {
+  font-family: 'MF SADU';
+  src: url('../fonts/MF_SADU/MF_SADU_Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MF SADU';
+  src: url('../fonts/MF_SADU/MF_SADU_Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 2. Design tokens --------------------------------------------- */
+:root {
+  --be-brown: #7b553a;
+  --be-brown-dark: #5a3e2b;
+  --be-beige: #e7c68f;
+  --be-sky: #d2e3ed;
+  --be-cream: #fef9f5;
+  --be-text: #2f2118;
+  --be-white: #ffffff;
+  --be-success: #2f6b4f;
+  --be-error: #a12a2a;
+
+  /* backwards-compatible aliases used by the older rules */
+  --be-bg: #ffffff;
+  --be-primary: #7b553a;
+  --be-primary-dark: #5a3e2b;
+  --be-accent: #e7c68f;
+  --be-text-muted: #5a3e2b;
+
+  /* The tapered line — drawn as a shape, never as a gradient */
+  --be-taper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q24 0 48 2 Q24 4 0 2 Z' fill='%237b553a'/%3E%3C/svg%3E");
+}
+
+/* Remap the Framer color tokens to the brand palette */
+html body {
+  --token-b_nW0Y_lc: #ffffff;  /* page canvas */
+  --token-Kl87At9Ly: #ffffff;  /* white sections */
+  --token-Cu3MuD3D_: #fef9f5;  /* cream alternate section */
+  --token-FWlO2IRYW: #fef9f5;  /* cream alternate section */
+  --token-i26aAfFYk: #7b553a;  /* accents / borders */
+  --token-LrWml9biL: #7b553a;  /* accents */
+  --token-QL5uXmiK4: #2f2118;  /* primary text */
+  --token-mNVUuDGXz: #5a3e2b;  /* secondary text */
+  --token-DtRSGmFLj: #e7c68f;  /* dividers */
+}
+
+/* ---------- 3. Base ------------------------------------------------------- */
+html,
+body {
+  background-color: #ffffff !important;
+  color: #2f2118 !important;
+  font-family: 'MF SADU', 'Tajawal', 'Segoe UI', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+body *,
+.framer-text,
+.framer-text * {
+  font-family: 'MF SADU', 'Tajawal', 'Segoe UI', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+  font-synthesis: none !important;
+  text-rendering: optimizeLegibility;
+}
+
+/* Text is always the dark text color or brown — never beige or sky */
+html body,
+html body * {
+  color: #2f2118 !important;
+}
+
+/* Keep Font Awesome glyphs working */
+.fa,
+.fas,
+.far,
+.fab,
+.fa-brands,
+.fa-solid,
+.fa-regular,
+[class^="fa-"],
+[class*=" fa-"] {
+  font-family: "Font Awesome 6 Brands", "Font Awesome 6 Free", "Font Awesome 5 Brands", "Font Awesome 5 Free", "FontAwesome" !important;
+}
+
+/* Line icons inherit the brand brown */
+html body *,
+html body *::before,
+html body *::after {
+  --21h8s6: #7b553a !important;
+}
+
+/* ---------- 4. Headings --------------------------------------------------- */
+body h1, body h1 *,
+body h2, body h2 *,
+body h3, body h3 *,
+body h4, body h4 *,
+body h5, body h5 *,
+body h6, body h6 * {
+  color: #7b553a !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+}
+
+body h1 {
+  font-size: 64px !important;
+  line-height: 1.25 !important;
+}
+
+body h2 {
+  font-size: 44px !important;
+  line-height: 1.36 !important;
+}
+
+body h3 {
+  font-size: 24px !important;
+  line-height: 1.5 !important;
+}
+
+body h4 {
+  font-size: 20px !important;
+  line-height: 1.6 !important;
+}
+
+/* ---------- 5. Paragraphs and small text --------------------------------- */
+body p,
+body li {
+  line-height: 1.78 !important;   /* 32px at 18px — guideline 1.75+ */
+}
+
+body .framer-styles-preset-1x7vlop {
+  font-size: 18px !important;
+  line-height: 1.78 !important;
+  max-width: 760px;               /* maximum reading line width */
+}
+
+body .framer-styles-preset-1c1q51m,
+body .framer-styles-preset-y5iajy {
+  font-size: 16px !important;
+  line-height: 1.75 !important;   /* small 16 / 28 */
+}
+
+/* Captions: the only place where Regular 400 is used */
+body .framer-styles-preset-imgr1j,
+body .framer-styles-preset-imgr1j *,
+body figcaption,
+body .be-caption {
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+
+/* ---------- 6. The tapered line (signature) ------------------------------ */
+body h1::after,
+body h2.framer-styles-preset-1txt9wu::after,
+#location h2::after {
+  content: "";
+  display: block !important;
+  width: 48px !important;
+  height: 4px !important;
+  margin: 12px 0 0 0 !important;
+  background-color: transparent !important;
+  background-image: var(--be-taper) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Centred headings carry the line centred under the text, not at the edge */
+.framer-12mzpkf h2.framer-styles-preset-1txt9wu::after,
+.framer-wxgn8h h2.framer-styles-preset-1txt9wu::after {
+  margin-inline: auto !important;
+}
+
+/* One distinguished area on the page carries the beige background */
+.framer-wxgn8h {
+  background-color: #e7c68f !important;
+}
+
+/* ---------- 7. Sections — white, alternate cream -------------------------- */
+/* departments, gallery and hero stay white; skin + vision are cream */
+.framer-1qbc5sh,
+.framer-zc69rt,
+.framer-rvm8os,
+.framer-qtel11,
+.framer-1ja5wnt {
+  background-color: #ffffff !important;
+}
+.framer-12mzpkf {
+  background-color: #fef9f5 !important;
+}
+
+/* ---------- 8. Header — logo on cream, text in brown ---------------------- */
+.framer-fcp93i {
+  background-color: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #e7c68f !important;
+}
+
+.framer-fcp93i,
+.framer-fcp93i a,
+.framer-fcp93i span,
+.framer-fcp93i p,
+.framer-fcp93i div,
+.framer-fcp93i .framer-text,
+.framer-fcp93i svg {
+  color: #7b553a !important;
+}
+
+/* Navigation labels */
+.framer-1d9piwp .framer-text,
+.framer-1d9piwp a,
+.framer-1d9piwp p,
+.framer-1d9piwp span {
+  font-size: 24px !important;
+  color: #7b553a !important;
+}
+
+/* Header nav order: الأقسام، الأجهزة، العناية بالبشرة، المعرض، تواصل معنا */
+.framer-1d9piwp [data-framer-name="nav-departments"] { order: 1 !important; }
+.framer-1d9piwp [data-framer-name="nav-devices"]     { order: 2 !important; }
+.framer-1d9piwp [data-framer-name="nav-skin"]        { order: 3 !important; }
+.framer-1d9piwp [data-framer-name="nav-gallery"]     { order: 4 !important; }
+.framer-1d9piwp [data-framer-name="nav-contact"]     { order: 5 !important; }
+
+/* Footer links */
+.framer-po4kf8 .framer-text,
+.framer-po4kf8 a,
+.framer-po4kf8 p,
+.framer-po4kf8 span {
+  font-size: 23px !important;
+}
+
+/* Header call-to-action keeps white text on brown */
+.framer-1ofrzzh,
+.framer-1ofrzzh *,
+.framer-fcp93i .framer-1ofrzzh,
+.framer-fcp93i .framer-1ofrzzh *,
+.framer-fcp93i .be-hdr-btn,
+.framer-fcp93i .be-hdr-btn * {
+  color: #ffffff !important;
+}
+/* The outline header action stays brown on the cream header */
+.framer-fcp93i .be-hdr-btn--outline,
+.framer-fcp93i .be-hdr-btn--outline * {
+  color: #7b553a !important;
+}
+.framer-fcp93i .be-hdr-btn--outline:hover,
+.framer-fcp93i .be-hdr-btn--outline:hover * {
+  color: #ffffff !important;
+}
+
+/* Brand logo — 56px on desktop, never smaller than the safe area allows */
+.be-nav-logo {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  text-decoration: none !important;
+}
+.be-nav-logo-img {
+  height: 56px !important;
+  width: auto !important;
+  display: block !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* Framer re-renders the nav brand during hydration, so the mark is painted
+   with CSS on the brand link itself (and the old wordmark is hidden). */
+.framer-121qipn {
+  width: 180px !important;
+  height: 48px !important;
+  overflow: visible !important;
+  background-image: url("../images/be-header-logo.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-size: contain !important;
+}
+.framer-121qipn > * {
+  display: none !important;
+}
+.framer-121qipn::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -6px;
+  width: 48px;
+  height: 4px;
+  background-image: var(--be-taper);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Tapered line under the logo (header) */
+.be-nav-logo::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -8px;
+  width: 48px;
+  height: 4px;
+  background-image: var(--be-taper);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Footer logo (same mark, tapered line underneath) */
+.be-footer-logo {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  text-decoration: none !important;
+}
+.be-footer-logo img {
+  height: 40px !important;
+  width: auto !important;
+  display: block !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.be-footer-logo::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -8px;
+  width: 48px;
+  height: 4px;
+  background-image: var(--be-taper);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Injected header actions (patient portal / first-time booking) */
+.be-hdr-btns {
+  display: grid;
+  grid-auto-flow: column;
+  /* equal tracks: both actions always share one width */
+  grid-auto-columns: 1fr;
+  align-items: stretch;
+  gap: 8px;
+  width: max-content;
+}
+.be-hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 2px;
+  font-family: 'MF SADU', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.3;
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background-color: #7b553a !important;
+  border: 2px solid #7b553a !important;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  white-space: nowrap;
+}
+.be-hdr-btn:hover {
+  background-color: #5a3e2b !important;
+  border-color: #5a3e2b !important;
+  color: #ffffff !important;
+}
+.be-hdr-btn--outline {
+  background-color: transparent !important;
+  color: #7b553a !important;
+  border: 2px solid #7b553a !important;
+}
+.be-hdr-btn--outline:hover {
+  background-color: #7b553a !important;
+  color: #ffffff !important;
+}
+
+/* Header button sizing is defined in the single-bar header (section 14/15) */
+
+/* ---------- 9. Buttons and fields ---------------------------------------- */
+/* Primary buttons: one per screen, >=48px, 2px brown border, brown fill */
+.framer-1ofrzzh,
+.framer-11f99zk,
+.framer-1qcqhvq,
+.framer-14mlir {
+  background-color: #7b553a !important;
+  border: 2px solid #7b553a !important;
+  border-radius: 2px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  min-width: 48px;
+  padding: 0 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.framer-1ofrzzh *,
+.framer-11f99zk *,
+.framer-1qcqhvq *,
+.framer-14mlir * {
+  color: #ffffff !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+}
+.framer-1ofrzzh,
+.framer-11f99zk,
+.framer-1qcqhvq,
+.framer-14mlir {
+  --21h8s6: #ffffff !important;
+}
+.framer-1ofrzzh:hover,
+.framer-11f99zk:hover,
+.framer-1qcqhvq:hover,
+.framer-14mlir:hover {
+  background-color: #5a3e2b !important;
+  border-color: #5a3e2b !important;
+}
+
+/* Secondary / outline buttons */
+.framer-1bibtzw,
+.framer-16giu9c {
+  background-color: transparent !important;
+  border: 2px solid #7b553a !important;
+  border-radius: 2px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+}
+.framer-1bibtzw *,
+.framer-16giu9c * {
+  color: #7b553a !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+}
+.framer-1bibtzw:hover,
+.framer-16giu9c:hover {
+  background-color: #7b553a !important;
+}
+.framer-1bibtzw:hover *,
+.framer-16giu9c:hover * {
+  color: #ffffff !important;
+}
+
+/* Visible brown focus ring */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #7b553a !important;
+  outline-offset: 2px !important;
+}
+
+/* ---------- 10. Links ---------------------------------------------------- */
+html body a {
+  color: #7b553a !important;
+  text-decoration-color: #e7c68f;
+}
+html body a:hover {
+  color: #5a3e2b !important;
+}
+
+/* ---------- 10b. Arabic/RTL direction & bidi fixes ------------------------ */
+/* Ensure Arabic/mixed content flows RTL in key content sections */
+.framer-rvm8os p,
+.framer-rvm8os h3,
+.framer-rvm8os span,
+.framer-1qbc5sh p,
+.framer-1qbc5sh h3,
+.framer-1qbc5sh span,
+.framer-qtel11 p,
+.framer-qtel11 h2,
+.framer-qtel11 h3,
+.framer-qtel11 span,
+.framer-ickliu p,
+.framer-ickliu span {
+  direction: rtl !important;
+}
+/* Phone numbers: keep digits readable in LTR while aligned in place */
+a[href^="tel:"],
+a[href^="tel:"] * {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+/* ---------- 11. Contact card --------------------------------------------- */
+.framer-1ez0tey {
+  background-color: #fef9f5 !important;
+  border-radius: 2px !important;
+}
+.framer-1ez0tey,
+.framer-1ez0tey * {
+  color: #2f2118 !important;
+}
+.framer-1ez0tey h1,
+.framer-1ez0tey h2,
+.framer-1ez0tey h3,
+.framer-1ez0tey h4 {
+  color: #7b553a !important;
+}
+/* The three phone links — larger (25% up) and brown */
+a[href^="tel:"] .framer-text,
+a[href^="tel:"] .framer-text span {
+  font-size: 22.5px !important;
+  line-height: 1.4em !important;
+}
+a[href^="tel:"] {
+  color: #7b553a !important;
+}
+a[href^="tel:"] * {
+  color: #7b553a !important;
+}
+/* Hairlines inside the card */
+.framer-1o7ywl5,
+.framer-1gkb4i8,
+.framer-1nmvumb {
+  --border-color: #e7c68f !important;
+}
+
+/* Social circles in the card */
+.framer-p7hqep,
+.framer-dc314u,
+.framer-xy8kwi {
+  --border-color: #7b553a !important;
+  --21h8s6: #7b553a;
+}
+
+/* ---------- 12. Footer --------------------------------------------------- */
+.framer-ickliu {
+  background-color: #ffffff !important;
+  border-top-color: #e7c68f !important;
+}
+
+/* ---------- 13. Legacy blocks on the landing page ------------------------ */
+/* The floating social bar duplicates the contact card links and collides with
+   the logo in the header, so it is removed. */
+.social-bar {
+  display: none !important;
+}
+.social-bar a,
+.social-bar a i {
+  color: #7b553a !important;
+}
+.social-bar a:hover,
+.social-bar a:hover i {
+  color: #5a3e2b !important;
+}
+
+/* Fixed credit bar: light background, brown text (no dark surfaces) */
+.footer-credit-fixed {
+  background: #fef9f5 !important;
+  border-top: 1px solid #e7c68f !important;
+  color: #2f2118 !important;
+  font-family: 'MF SADU', sans-serif !important;
+  font-weight: 500 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  direction: rtl !important;
+}
+.footer-credit-fixed a,
+.footer-credit-fixed a:hover {
+  color: #7b553a !important;
+}
+
+/* Extra "location" section */
+#location {
+  font-family: 'MF SADU', sans-serif !important;
+  background-color: #ffffff !important;
+}
+#location h2 {
+  color: #7b553a !important;
+  font-size: 32px !important;
+  line-height: 1.4 !important;
+  display: inline-block;
+}
+#location strong {
+  color: #7b553a !important;
+}
+#location iframe {
+  border-radius: 4px !important;
+  border: 2px solid #e7c68f !important;
+}
+#location a i {
+  color: #7b553a !important;
+}
+
+/* ---------- 14. Header — single bar ("سكر واحد") ------------------------ */
+/* One cohesive strip: logo (right/start) · sections · actions · primary CTA */
+.framer-fcp93i {
+  padding: 10px 0 !important;
+}
+.framer-1urpiy1 {
+  display: flex !important;
+  flex-direction: row !important; /* RTL: start = right */
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+.framer-121qipn {
+  order: 1 !important;
+  flex: 0 0 auto !important;
+  width: 180px !important;
+  height: 48px !important;
+}
+.framer-121qipn::after { bottom: -6px !important; }
+.framer-1d9piwp {
+  order: 2 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 16px !important;
+  min-width: 0 !important;
+}
+.framer-1d9piwp .framer-text,
+.framer-1d9piwp a,
+.framer-1d9piwp p,
+.framer-1d9piwp span {
+  font-size: 17px !important;
+  white-space: nowrap !important;
+}
+.be-hdr-btns {
+  order: 3 !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: 1fr !important;
+  gap: 14px !important;
+}
+.framer-1ofrzzh {
+  order: 4 !important;
+  flex: 0 0 auto !important;
+}
+/* Compact, equal buttons inside the single-bar header */
+.framer-fcp93i .be-hdr-btn,
+.framer-fcp93i .framer-1ofrzzh {
+  width: 136px !important;
+  min-width: 136px !important;
+  max-width: 136px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  font-size: 14px !important;
+  padding: 0 8px !important;
+  line-height: 1.2 !important;
+}
+
+/* ---------- 15. Responsive ----------------------------------------------- */
+@media (max-width: 1199.98px) {
+  body h1 { font-size: 48px !important; }
+  body h2 { font-size: 36px !important; }
+  body h3 { font-size: 22px !important; }
+}
+
+/* Tablet: keep single bar, tighter sizing */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-fcp93i { padding: 8px 0 !important; }
+  .framer-1urpiy1 { gap: 10px !important; max-width: 100% !important; }
+  .framer-121qipn { width: 150px !important; height: 42px !important; }
+  .framer-1d9piwp { gap: 10px !important; }
+  .framer-1d9piwp .framer-text,
+  .framer-1d9piwp a,
+  .framer-1d9piwp p,
+  .framer-1d9piwp span { font-size: 14px !important; }
+  .be-hdr-btns { gap: 10px !important; }
+  .framer-fcp93i .be-hdr-btn,
+  .framer-fcp93i .framer-1ofrzzh {
+    width: 118px !important;
+    min-width: 118px !important;
+    max-width: 118px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    font-size: 12px !important;
+    padding: 0 6px !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  body h1 { font-size: 34px !important; }
+  body h2 { font-size: 28px !important; }
+  body h3 { font-size: 20px !important; }
+
+  /* Mobile: one header bar — compact rows inside a single strip */
+  .framer-fcp93i { padding: 8px 0 !important; }
+  .framer-1urpiy1 {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    max-width: 100% !important;
+  }
+  .framer-121qipn {
+    order: 1 !important;
+    width: 150px !important;
+    height: 40px !important;
+  }
+  .framer-121qipn::after { bottom: -6px; }
+  .be-nav-logo-img { height: 40px !important; }
+  .be-nav-logo::after { bottom: -6px; }
+
+  .framer-1d9piwp {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .framer-1d9piwp::-webkit-scrollbar { display: none; }
+  .framer-1d9piwp .framer-text,
+  .framer-1d9piwp a,
+  .framer-1d9piwp p,
+  .framer-1d9piwp span { font-size: 15px !important; }
+
+  .be-hdr-btns {
+    order: 4 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .framer-1ofrzzh { order: 2 !important; flex: 0 0 auto !important; }
+
+  .framer-fcp93i .be-hdr-btn,
+  .framer-fcp93i .framer-1ofrzzh {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    font-size: 14px !important;
+    padding: 0 12px !important;
+  }
+  .framer-fcp93i .framer-1ofrzzh { width: 150px !important; }
+  .be-hdr-btns .be-hdr-btn { width: 100% !important; }
+
+  /* Hero trust badges: right/start alignment handled globally (see hero-trust base rule) */
+
+  /* Footer links and credit line stay readable on narrow screens */
+  .framer-po4kf8 .framer-text,
+  .framer-po4kf8 a,
+  .framer-po4kf8 p,
+  .framer-po4kf8 span { font-size: 16px !important; }
+  .footer-credit-fixed { font-size: 12px !important; }
+
+  .be-footer-logo { display: none !important; }
+  #location h2 { font-size: 26px !important; }
+}
+
+/* Very small phones: links remain accessible via horizontal scroll in the bar */
+@media (max-width: 389.98px) {
+  .framer-1d9piwp { gap: 12px !important; }
+  .framer-fcp93i .framer-1ofrzzh { width: 130px !important; font-size: 13px !important; }
+}
+
+/* ---------- 16. RTL — headings and copy start at the right --------------- */
+/* Framer authored these columns with align-items:flex-end, which inside an
+   RTL container pushes the copy to the LEFT. In RTL the start is the right,
+   so every copy column starts from the right edge of its container. */
+.framer-gwmzdk,  /* departments wrap */
+.framer-vmonpl,  /* devices wrap     */
+.framer-wy5276 { /* gallery wrap     */
+  align-items: flex-start !important;
+}
+.framer-1sa851m,  /* hero copy        */
+.framer-1n470z2,  /* departments head */
+.framer-1o6fhsl,  /* devices head     */
+.framer-1b7iqp1,  /* gallery head     */
+.framer-xjuh32,   /* contact copy     */
+.framer-1ez0tey { /* contact card     */
+  align-items: flex-start !important;
+}
+/* The skin heading is intentionally centred, so the block itself is centred */
+.framer-1aw89rk {
+  align-self: center !important;
+}
+
+/* Card icons start at the right, like the rest of the card copy */
+.framer-pk3ecj,
+[data-framer-name^="dep-card-"],
+[data-framer-name^="dep-list-"] {
+  align-items: flex-start !important;
+}
+
+/* Content columns: start at the right in RTL (Framer authored flex-end = left) */
+[data-framer-name^="dev-copy-"],
+[data-framer-name="dev-list"],
+[data-framer-name="skin-wrap"],
+[data-framer-name^="skin-card-"],
+[data-framer-name^="skin-c"],
+[data-framer-name="con-head"],
+[data-framer-name="con-hours"] {
+  align-items: flex-start !important;
+}
+
+/* Hero trust badges: RTL (icon at right, text at left), group from right */
+[data-framer-name="hero-trust"] {
+  justify-content: flex-start !important;
+  align-items: flex-start !important; /* right/start in RTL (column on small screens) */
+}
+@media (min-width: 810px) {
+  [data-framer-name="hero-trust"] {
+    align-items: center !important; /* vertical centering when laid out as a row */
+  }
+}
+[data-framer-name="trust-0"],
+[data-framer-name="trust-1"],
+[data-framer-name="trust-2"] {
+  flex-direction: row-reverse !important;
+}
+
+/* Hero CTAs: primary action at the right (start) in RTL */
+[data-framer-name="hero-buttons"] {
+  justify-content: flex-start !important;
+}
+[data-framer-name="hero-btn-1"] { order: 1 !important; }
+[data-framer-name="hero-btn-2"] { order: 2 !important; }
+
+/* Hero visual column/card: start at right in RTL */
+[data-framer-name="hero-col"],
+[data-framer-name="hero-card"] {
+  align-items: flex-start !important;
+}
+
+/* Skin (Be Shining) cards: arranged from right to left in sequence 01→08 */
+.framer-12mzpkf [data-framer-name="skin-card-0"] { order: 1 !important; }
+.framer-12mzpkf [data-framer-name="skin-card-1"] { order: 2 !important; }
+.framer-12mzpkf [data-framer-name="skin-card-2"] { order: 3 !important; }
+.framer-12mzpkf [data-framer-name="skin-card-3"] { order: 4 !important; }
+.framer-12mzpkf [data-framer-name="skin-card-4"] { order: 5 !important; }
+.framer-12mzpkf [data-framer-name="skin-card-5"] { order: 6 !important; }
+.framer-12mzpkf [data-framer-name="skin-card-6"] { order: 7 !important; }
+.framer-12mzpkf [data-framer-name="skin-card-7"] { order: 8 !important; }
+
+/* Phone rows: number at the right (start), call icon at the left */
+.framer-qtel11 [data-framer-name^="phone-"] {
+  flex-direction: row-reverse !important;
+}
+
+/* Device rows: copy on the right, device photo on the left */
+@media (min-width: 1200px) {
+  .framer-1s7gjy > div {
+    flex-direction: row-reverse !important;
+  }
+}
+
+/* Rows keep the reading order: copy at the right, visual / card at the left.
+   Only the desktop breakpoint lays these two columns side by side. */
+@media (min-width: 1200px) {
+  .framer-18ckwm1,  /* hero: copy + visual */
+  .framer-od78gr {  /* contact: copy + card */
+    flex-direction: row-reverse !important;
+  }
+}
+
+/* ---------- 17. List markers ------------------------------------------- */
+/* The bullet point becomes the brand's tapered dash and it precedes the word
+   (right side in RTL) instead of floating at the far left of the card. */
+.framer-1qbc5sh [data-framer-name^="dep-"][data-framer-name*="-item-"]:not([data-framer-name$="-t"]):not([data-framer-name$="-dot"]),
+.framer-rvm8os [data-framer-name*="-li-"]:not([data-framer-name$="-t"]):not([data-framer-name$="-dot"]),
+.framer-qtel11 [data-framer-name^="hour-"]:not([data-framer-name$="-t"]):not([data-framer-name$="-dot"]) {
+  flex-direction: row-reverse !important;
+}
+.framer-1qbc5sh [data-framer-name$="-dot"],
+.framer-rvm8os [data-framer-name$="-dot"],
+.framer-qtel11 [data-framer-name$="-dot"] {
+  width: 14px !important;
+  height: 3px !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: var(--be-taper) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* The word itself sits against the dash (label hugs the right/start side) */
+.framer-1qbc5sh [data-framer-name$="-t"],
+.framer-rvm8os [data-framer-name$="-t"],
+.framer-qtel11 [data-framer-name$="-t"] {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+.framer-1qbc5sh [data-framer-name$="-t"] p,
+.framer-rvm8os [data-framer-name$="-t"] p,
+.framer-qtel11 [data-framer-name$="-t"] p {
+  width: auto !important;
+  max-width: 100% !important;
+  text-align: right !important;
+}
+
+/* ---------- 18. Card headings get the same tapered line ------------------ */
+body h3::after {
+  content: "";
+  display: block !important;
+  width: 48px !important;
+  height: 4px !important;
+  margin: 10px 0 0 auto !important;
+  background-color: transparent !important;
+  background-image: var(--be-taper) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* ---------- 19. v9 corners — 2px UI, 4px images (keep true circles) ------ */
+/* Cards, panels and UI containers: 2px */
+[data-framer-name^="dep-card-"],
+[data-framer-name^="skin-card-"],
+[data-framer-name^="skin-c"],
+[data-framer-name="hero-card"],
+[data-framer-name="hero-col"],
+[data-framer-name="vis-card"],
+[data-framer-name^="dev-img-"],
+.framer-1ez0tey,
+.framer-12mzpkf [data-framer-name*="card"],
+.framer-rvm8os [data-framer-name*="img"],
+.framer-zc69rt [data-framer-name*="img"],
+.framer-zc69rt [data-framer-name*="photo"],
+.framer-1qbc5sh [data-framer-name*="icon"],
+.framer-rvm8os [data-framer-name*="card"] {
+  border-radius: 2px !important;
+}
+
+/* Photographs and their clipping wrappers: 4px */
+img,
+[data-framer-name^="hero-img"],
+[data-framer-name*="-img"],
+[data-framer-name*="gallery"],
+picture,
+.framer-rvm8os img,
+.framer-zc69rt img,
+.framer-1ja5wnt img {
+  border-radius: 4px !important;
+}
+
+/* Preserve intentionally circular elements (social link buttons) */
+.framer-p7hqep,
+.framer-dc314u,
+.framer-xy8kwi {
+  border-radius: 50% !important;
+}

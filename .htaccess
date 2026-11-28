@@ -1,0 +1,95 @@
+<IfModule mod_php.c>
+    php_value upload_max_filesize 100M
+    php_value post_max_size 110M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>
+
+# ====== تسريع التحميل (مُحسَّن) ======
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml application/font-woff2 image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/html "access plus 10 minutes"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|woff2|woff|jpg|jpeg|png|gif|webp|svg|ico)$">
+        Header set Cache-Control "public, immutable, max-age=31536000"
+    </FilesMatch>
+
+    # ====== رؤوس أمنية ======
+    # منع تضمين الموقع في إطار (clickjacking)
+    # X-Frame-Options removed; CSP frame-ancestors provides equivalent protection
+    # منع تخمين نوع المحتوى (MIME sniffing)
+    Header always set X-Content-Type-Options "nosniff"
+    # التحكم في معلومات الإحالة المرسلة
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # تقييد الوصول لواجهات المتصفح الحساسة
+    Header always set Permissions-Policy "geolocation=(), microphone=(self), camera=()"
+    # إعداد بيئة الإنتاج
+SetEnv APP_ENV production
+
+# فرض HSTS فقط عند الاتصال عبر HTTPS (يتجنّب تعطيل الوصول على HTTP)
+    <If "%{HTTPS} == 'on'">
+        Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    </If>
+    # حماية من هجمات XSS في المتصفحات القديمة
+    Header always set X-XSS-Protection "1; mode=block"
+    # سياسة أمان المحتوى (CSP) — تقييد مصادر السكربتات والأنماط
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' 'unsafe-inline' https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'self' https://www.google.com https://maps.google.com https://www.google.com/maps"
+    # منع إرسال الإحالة لخارج الموقع عبر نوافذ منبثقة
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    # سياسة النطاقات المشتركة للموارد
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    # (HSTS مُعرّف بشكل مشروط أعلاه عند HTTPS فقط)
+
+# Deny debug / install / tool scripts in production
+<FilesMatch "^(install|_dbg|debug_slots|debug_services|check_.*|delete_webhook)\.php$">
+    Require all denied
+</FilesMatch>
+    # منع سياسات النطاقات المتقاطعة للملفات (ADOBE/FLASH وغيرها)
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+    # منع فتح الملفات المُنزّلة تلقائياً في سياق المتصفح
+    Header always set X-Download-Options "noopen"
+    # إزالة الرأس الكاشف لإصدار PHP
+    Header always unset X-Powered-By
+</IfModule>
+
+# ====== حماية الملفات الحساسة ======
+<FilesMatch "(^\.env|\.env\..*|\.sql|\.md|\.log|\.ini|composer\.(json|lock)|package(-lock)?\.json|\.gitignore|\.git.*|phpunit\.phar|\.bak.*|.*\.bak|.*~$|.*\.orig|.*\.old|.*\.save|.*\.swp|.*\.dist|.*\.sample|.*\.inc|.*\.sql\..*|.*_log\.txt|webhook_errors.*|.*_errors\.txt|.*\.zip|.*\.pem|.*\.key|.*\.tar|.*\.tgz|.*\.gz|.*\.7z|.*\.rar)$">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# منع الوصول لدليل vendor عبر المتصفح (يُحمّل عبر PHP فقط)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^vendor/ - [F,L]
+</IfModule>
+
+# منع تصفح المجلدات + إخفاء توقيع الخادم
+Options -Indexes

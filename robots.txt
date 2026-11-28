@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# خريطة الموقع — تُستخدم لمساعدة محركات البحث في الزحف والفهرسة
+Sitemap: https://app.becenter.co/sitemap.xml

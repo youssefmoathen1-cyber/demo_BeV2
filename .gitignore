@@ -1,0 +1,29 @@
+# ===== أسرار وبيئات =====
+.env
+.env.production
+*.env
+*.env.*
+.env.php
+!.env.example
+
+# استثناء: ملفات التهجير (لا علاقة لها بنسخ البيانات الحسّاسة)
+!/migrations/
+!/migrations/*.sql
+
+# ===== اعتماديات =====
+/vendor/
+/node_modules/
+/assets/node_modules/
+
+# ===== نسخ قواعد البيانات والنسخ الاحتياطية (قد تحوي أسرار) =====
+*.sql
+!/Database/*.sql
+/pages/backups/
+
+# ===== أدوات التطوير فقط (لا تُرفع للإنتاج) =====
+/tests/
+/phpunit.phar
+.phpunit.cache
+
+# ===== مخازن مؤقتة =====
+/cache/
