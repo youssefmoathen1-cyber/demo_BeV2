@@ -2997,7 +2997,7 @@ function getPatientFiles($pdo, $patientId, $limit = 25) {
             SELECT pf.*, u.full_name as uploaded_by_name
             FROM patient_files pf
             LEFT JOIN users u ON pf.uploaded_by = u.id
-            WHERE pf.patient_id = ? AND (pf.deleted_at IS NULL OR pf.deleted_at = '0000-00-00 00:00:00')
+            WHERE pf.patient_id = ? AND pf.deleted_at IS NULL
             ORDER BY pf.upload_date DESC
             LIMIT ?
         ");

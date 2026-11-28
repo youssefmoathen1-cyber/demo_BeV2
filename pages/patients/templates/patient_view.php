@@ -1148,7 +1148,7 @@ function bodyTrendPoints($series, $key, $width, $height, $pad = 36) {
             <?php else:
                 // Fetch files linked to visits for this patient
                 $visitFiles = [];
-                $stF = $pdo->prepare("SELECT * FROM patient_files WHERE patient_id = ? AND visit_id IS NOT NULL AND (deleted_at IS NULL OR deleted_at = '0000-00-00 00:00:00') ORDER BY visit_id, upload_date DESC");
+                $stF = $pdo->prepare("SELECT * FROM patient_files WHERE patient_id = ? AND visit_id IS NOT NULL AND deleted_at IS NULL ORDER BY visit_id, upload_date DESC");
                 $stF->execute([$patientId]);
                 while ($f = $stF->fetch()) {
                     $visitFiles[$f['visit_id']][] = $f;

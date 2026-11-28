@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['visit_file_action']))
             header('Location: ' . $redirect);
             exit;
         }
-        $stmt = $pdo->prepare("UPDATE patient_files SET visit_id = ? WHERE id = ? AND patient_id = ? AND visit_id IS NULL AND (deleted_at IS NULL OR deleted_at = '0000-00-00 00:00:00')");
+        $stmt = $pdo->prepare("UPDATE patient_files SET visit_id = ? WHERE id = ? AND patient_id = ? AND visit_id IS NULL AND deleted_at IS NULL");
         $stmt->execute([$visitId, $_POST['link_file_id'], $visit['patient_id']]);
         header('Location: ' . $redirect);
         exit;
@@ -70,13 +70,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['visit_file_action']))
 
 // Fetch files for this visit
 $visitFiles = [];
-$stmt = $pdo->prepare("SELECT * FROM patient_files WHERE visit_id = ? AND (deleted_at IS NULL OR deleted_at = '0000-00-00 00:00:00') ORDER BY upload_date DESC");
+$stmt = $pdo->prepare("SELECT * FROM patient_files WHERE visit_id = ? AND deleted_at IS NULL ORDER BY upload_date DESC");
 $stmt->execute([$visitId]);
 $visitFiles = $stmt->fetchAll();
 
 // Fetch unlinked patient files (for linking)
 $unlinkedFiles = [];
-$stmt = $pdo->prepare("SELECT * FROM patient_files WHERE patient_id = ? AND visit_id IS NULL AND (deleted_at IS NULL OR deleted_at = '0000-00-00 00:00:00') ORDER BY upload_date DESC");
+$stmt = $pdo->prepare("SELECT * FROM patient_files WHERE patient_id = ? AND visit_id IS NULL AND deleted_at IS NULL ORDER BY upload_date DESC");
 $stmt->execute([$visit['patient_id']]);
 $unlinkedFiles = $stmt->fetchAll();
 

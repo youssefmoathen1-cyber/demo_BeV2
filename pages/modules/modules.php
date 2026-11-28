@@ -560,22 +560,17 @@ $(document).ready(function() {
         $(target).slideToggle(300, function() {
             if ($(this).is(':visible')) {
                 icon.removeClass('bi-chevron-left').addClass('bi-chevron-down');
-                localStorage.setItem('module_' + target, 'expanded');
             } else {
                 icon.removeClass('bi-chevron-down').addClass('bi-chevron-left');
-                localStorage.setItem('module_' + target, 'collapsed');
             }
         });
     });
     
-    // استعادة حالة الطي
+    // كل الوحدات تبدأ مطوية عند فتح الصفحة
     $('.toggle-parent').each(function() {
         var target = $(this).data('target');
-        var state = localStorage.getItem('module_' + target);
-        if (state === 'collapsed') {
-            $(target).hide();
-            $(this).find('i').removeClass('bi-chevron-down').addClass('bi-chevron-left');
-        }
+        $(target).hide();
+        $(this).find('i').removeClass('bi-chevron-down').addClass('bi-chevron-left');
     });
 });
 
@@ -721,7 +716,7 @@ function showList($pdo) {
                         <i class="bi bi-grip-vertical sort-handle"></i>
                         <?php if ($hasChildren): ?>
                         <span class="toggle-parent" data-target="#<?php echo $childId; ?>">
-                            <i class="bi bi-chevron-down"></i>
+                            <i class="bi bi-chevron-left"></i>
                         </span>
                         <?php else: ?>
                         <span style="width:1rem;"></span>
@@ -765,7 +760,7 @@ function showList($pdo) {
                     </div>
                 </div>
                 <?php if ($hasChildren): ?>
-                <div id="<?php echo $childId; ?>" class="children-container" style="padding-right: 2rem;">
+                <div id="<?php echo $childId; ?>" class="children-container" style="padding-right: 2rem; display: none;">
                     <div class="child-sortable" data-parent="<?php echo $parent['id']; ?>">
                         <?php foreach ($children as $child): 
                             $childPerm = getModulePermissionsCount($pdo, $child['id']);
