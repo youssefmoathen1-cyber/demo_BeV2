@@ -25,7 +25,8 @@ COPY --from=vendor /app/vendor /var/www/html/vendor
 
 RUN mkdir -p /var/www/html/uploads /var/www/html/cache /var/www/html/logs \
        /var/www/html/backups /var/www/html/exports \
-    && chown -R www-data:www-data /var/www/html \
+    && chown -R www-data:www-data /var/www/html/uploads /var/www/html/cache \
+       /var/www/html/logs /var/www/html/backups /var/www/html/exports \
     && chmod -R 775 /var/www/html/uploads /var/www/html/cache /var/www/html/logs \
        /var/www/html/backups /var/www/html/exports \
     && rm -f /var/www/html/.env.local /var/www/html/.env \

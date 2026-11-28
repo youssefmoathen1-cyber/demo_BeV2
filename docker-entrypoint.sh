@@ -24,21 +24,21 @@ if [ "${AUTO_IMPORT:-1}" = "1" ]; then
   echo "[demo] waiting for database ${DB_HOST} ..."
   i=0
   while [ "$i" -lt 60 ]; do
-    if mysqladmin ping -h "${DB_HOST}" -u"${DB_USER}" -p"${DB_PASS}" --silent >/dev/null 2>&1; then
+    if mysqladmin --skip-ssl ping -h "${DB_HOST}" -u"${DB_USER}" -p"${DB_PASS}" --silent >/dev/null 2>&1; then
       break
     fi
     i=$((i + 1))
     sleep 2
   done
 
-  if mysql -h "${DB_HOST}" -u"${DB_USER}" -p"${DB_PASS}" "${DB_NAME}" \
-      -e "SELECT 1 FROM patients LIMIT 1" >/dev/null 2>&1; then
+  MYSQL_CMD="mysql --skip-ssl -h ${DB_HOST} -u${DB_USER} -p${DB_PASS}"
+  if $MYSQL_CMD "${DB_NAME}" -e "SELECT 1 FROM patients LIMIT 1" >/dev/null 2>&1; then
     echo "[demo] database already seeded — skipping import"
   else
     echo "[demo] importing schema ..."
-    mysql -h "${DB_HOST}" -u"${DB_USER}" -p"${DB_PASS}" "${DB_NAME}" < "$ROOT/Database/01_schema.sql"
+    $MYSQL_CMD "${DB_NAME}" < "$ROOT/Database/01_schema.sql"
     echo "[demo] importing seed data ..."
-    mysql -h "${DB_HOST}" -u"${DB_USER}" -p"${DB_PASS}" "${DB_NAME}" < "$ROOT/Database/02_seed_demo.sql"
+    $MYSQL_CMD "${DB_NAME}" < "$ROOT/Database/02_seed_demo.sql"
     echo "[demo] import done"
   fi
 fi
