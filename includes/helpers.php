@@ -4809,6 +4809,20 @@ function getFinancialSummary($pdo, $date_from, $date_to, $scopes = []) {
     ", [$date_from, $date_to]);
 
     $expenses = $opEx + $supplier + $otherOut;
+    $expenseCount = $cnt("
+        SELECT COUNT(*) FROM operating_expenses
+        WHERE 1=1 AND approval_status='APPROVED' AND DATE(expense_date) BETWEEN ? AND ?
+    ", [$date_from, $date_to])
+    + $cnt("
+        SELECT COUNT(*) FROM payments
+        WHERE direction='OUTGOING' AND status='COMPLETED' AND deleted_at IS NULL AND approval_status='APPROVED'
+          AND source_type='SUPPLIER' AND DATE(payment_date) BETWEEN ? AND ?
+    ", [$date_from, $date_to])
+    + $cnt("
+        SELECT COUNT(*) FROM payments
+        WHERE direction='OUTGOING' AND status='COMPLETED' AND deleted_at IS NULL AND approval_status='APPROVED'
+          AND source_type NOT IN ('EXPENSE','SUPPLIER') AND DATE(payment_date) BETWEEN ? AND ?
+    ", [$date_from, $date_to]);
     $net = $revenue - $expenses;
 
     // إيراد المواد (من material_sales مباشرة - لا ازدواجية مع receivables)
@@ -4848,6 +4862,7 @@ function getFinancialSummary($pdo, $date_from, $date_to, $scopes = []) {
         'revenue_count'     => $revenueCount,
         'advances_received' => $advancesReceived,
         'expenses'          => $expenses,
+        'expense_count'     => $expenseCount,
         'net_profit'        => $net,
         'profit_margin'     => $revenue > 0 ? ($net / $revenue) * 100 : 0,
         'material_revenue'  => $materialRevenue,

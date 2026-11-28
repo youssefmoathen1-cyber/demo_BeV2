@@ -551,7 +551,7 @@ foreach ($receivablePayments as $rp) {
         ? 'PAY-OUT-202611-' . str_pad((string)(++$outSeq), 5, '0', STR_PAD_LEFT)
         : 'PAY-IN-202611-' . str_pad((string)(++$inSeq), 5, '0', STR_PAD_LEFT);
     $typeId = $rp['type'] === 'ADVANCE' ? 31 : ($rp['type'] === 'ExADV' ? 32 : ($outgoing ? 34 : 1));
-    insert($pdo, 'payments', [
+    $paymentRowId = insert($pdo, 'payments', [
         'payment_number' => $no, 'receivable_id' => $rp['id'], 'payment_type_id' => $typeId,
         'disbursement_id' => $rp['disbursement'] ?? null,
         'direction' => $outgoing ? 'OUTGOING' : 'INCOMING',
@@ -566,6 +566,8 @@ foreach ($receivablePayments as $rp) {
         'notes' => 'حركة مالية تجريبية — ' . $rp['type'], 'created_by' => 6, 'updated_by' => 1,
         'created_at' => "2026-11-{$rp['day']} 11:30:00",
     ]);
+    // ربط السند بحركته حتى لا يُحصب مرتين في التقارير المالية
+    update($pdo, 'receivables', $rp['id'], ['payment_id' => $paymentRowId]);
 }
 
 // ------------------------------------------------------------------

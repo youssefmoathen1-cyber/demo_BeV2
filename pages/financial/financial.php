@@ -140,7 +140,7 @@ try {
     $fin = getFinancialSummary($pdo, $date_from, $date_to, $_scopeRec);
     $common_data = [
         'revenue' => ['total' => $fin['revenue'], 'count' => $fin['revenue_count']],
-        'expenses' => ['total' => $fin['expenses'], 'count' => 0]
+        'expenses' => ['total' => $fin['expenses'], 'count' => $fin['expense_count'] ?? 0]
     ];
     $common_data['net_profit'] = $fin['net_profit'];
     $common_data['profit_margin'] = $fin['profit_margin'];
@@ -242,6 +242,7 @@ try {
                         WHEN 'INSURANCE' THEN 'تأمين'
                         WHEN 'LAB' THEN 'مخابر'
                         WHEN 'OTHER' THEN 'أخرى'
+                        WHEN 'PATIENT' THEN 'مرتجعات'
                         ELSE p.source_type
                     END as category_name,
                     p.amount_in_base_currency as amount
@@ -495,6 +496,7 @@ try {
     $top_clients = [];
     $eid = isset($_SESSION['employee_id']) ? (int)$_SESSION['employee_id'] : 0;
     $_scopePayTop = str_replace('OR created_by', 'OR p.created_by', $_scopePay); // تأهيل created_by لتجنب غموض JOIN
+    $doctorFilterTop = $eid > 0 ? "AND pv.doctor_id = $eid" : ''; // المدير العام يرى كل الأطباء
     $stmt = $pdo->prepare("
         SELECT 
             combined.patient_id,
@@ -514,7 +516,7 @@ try {
                 AND p.deleted_at IS NULL
                 AND p.payment_date BETWEEN ? AND ?
                 $_scopePayTop
-                 AND pv.doctor_id = $eid
+                 $doctorFilterTop
                  AND p.receivable_id NOT IN ($creditApplied)
 
 
@@ -530,7 +532,7 @@ try {
             WHERE r.status = 'COMPLETED'
                 AND r.deleted_at IS NULL
                 {$recFilterR}
-                AND pv.doctor_id = $eid
+                $doctorFilterTop
                 $creditExclR
                 AND r.payment_date BETWEEN ? AND ?
         ) combined
