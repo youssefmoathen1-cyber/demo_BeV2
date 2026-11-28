@@ -1186,7 +1186,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <i class="fas fa-hospital"></i>
                     </div>
                 </div>
-                <h2>Structure</h2>
+                <h2>MMC التجريبي</h2>
                 <p class="text-muted">نظام إدارة العيادة الطبية المتكامل</p>
             </div>
             
