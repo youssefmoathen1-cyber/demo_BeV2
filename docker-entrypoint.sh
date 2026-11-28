@@ -18,7 +18,8 @@ printf '%s\n' \
   "TELEGRAM_SSL_VERIFY=true" \
   "JWT_SECRET=${JWT_SECRET:-demo_only_change_me}" \
   "GATEWAY_TOKEN=${GATEWAY_TOKEN:-demo_local_token}" \
-  > "$ROOT/.env.local"
+  > "$ROOT/.env"
+cp "$ROOT/.env" "$ROOT/.env.local"
 
 if [ "${AUTO_IMPORT:-1}" = "1" ]; then
   echo "[demo] waiting for database ${DB_HOST} ..."
