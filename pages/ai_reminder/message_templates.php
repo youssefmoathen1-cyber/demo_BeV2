@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 class MessageTemplates {
     private $aiConfig;
     private $pdo;

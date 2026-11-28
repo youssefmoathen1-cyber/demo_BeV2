@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // pages/doctor_working_hours/doctor_working_hours.php - ايام عمل الأطباء والفنيين
 require_once '../../config/config.php';
 require_once '../../includes/helpers.php';

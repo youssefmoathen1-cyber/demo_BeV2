@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * MMC Bot Update Migration Runner
  * يشغّل ملف SQL لتصحيح قاعدة بيانات if0_42108510_mmc

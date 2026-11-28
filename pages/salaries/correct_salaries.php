@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // pages/employees/correct_salaries.php
 /**
  * صفحة إدارة الرواتب والأجور - متكاملة

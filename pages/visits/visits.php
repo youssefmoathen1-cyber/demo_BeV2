@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // pages/visits/visits.php - إدارة الزيارات مع دعم خريطة الأسنان
 ob_start();
 require_once '../../config/config.php';

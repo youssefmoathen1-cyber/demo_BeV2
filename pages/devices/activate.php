@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * تفعيل الجهاز (تغيير الحالة إلى نشط)
  * المسار: modules/devices/activate.php

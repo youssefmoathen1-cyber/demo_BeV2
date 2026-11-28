@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * MMC Deploy Migration Runner
  * يشغّل ملف SQL التصحيحي لقاعدة البيانات if0_42108510_mmc

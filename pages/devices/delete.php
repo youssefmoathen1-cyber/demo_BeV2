@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * حذف جهاز البصمة
  * المسار: modules/devices/delete.php

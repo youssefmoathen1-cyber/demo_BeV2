@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once '../../includes/header.php';
 requirePermission('manage_settings');
 

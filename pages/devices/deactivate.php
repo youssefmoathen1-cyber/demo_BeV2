@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * تعطيل الجهاز (تغيير الحالة إلى غير نشط)
  * المسار: modules/devices/deactivate.php

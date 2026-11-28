@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // ✅ تعريف ثابت المسار الأساسي قبل أي تضمين
 if (!defined('ABSPATH')) {
     define('ABSPATH', dirname(__DIR__, 2) . '/');

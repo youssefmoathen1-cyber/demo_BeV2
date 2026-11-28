@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // visits_edit_form.php - نموذج تعديل زيارة مع دعم الخدمات حسب القسم
 $visit = getVisitById($pdo, $visitId);
 $visitServices = getVisitServicesWithTeeth($visitId);
