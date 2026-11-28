@@ -23,7 +23,9 @@ WORKDIR /var/www/html
 COPY . /var/www/html/
 COPY --from=vendor /app/vendor /var/www/html/vendor
 
-RUN chown -R www-data:www-data /var/www/html \
+RUN mkdir -p /var/www/html/uploads /var/www/html/cache /var/www/html/logs \
+       /var/www/html/backups /var/www/html/exports \
+    && chown -R www-data:www-data /var/www/html \
     && chmod -R 775 /var/www/html/uploads /var/www/html/cache /var/www/html/logs \
        /var/www/html/backups /var/www/html/exports \
     && rm -f /var/www/html/.env.local /var/www/html/.env \
