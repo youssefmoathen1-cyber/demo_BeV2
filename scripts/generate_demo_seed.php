@@ -72,7 +72,7 @@ $clear = [
     'invoice_payments', 'invoice_items', 'invoices', 'visit_procedures', 'visit_services',
     'patient_visits', 'patient_teeth', 'patient_credits', 'patient_credit_consumptions',
     'receivables', 'payments', 'disbursements', 'disbursement_approvals',
-    'operating_expenses', 'patients', 'employees', 'users', 'audit_logs',
+    'operating_expenses', 'accounting_entries', 'patients', 'employees', 'users', 'audit_logs',
     'roles', 'role_permissions', 'modules', 'departments', 'services',
     'payment_methods', 'payment_types', 'expense_categories', 'salary_systems',
     'shifts', 'system_settings', 'branches', 'currencies', 'exchange_rates',
@@ -501,6 +501,8 @@ foreach ($disbursements as $i => $d) {
         'created_by' => 6, 'updated_by' => 1, 'created_at' => "2026-11-{$day} 08:00:00",
     ]);
     $disbIds[] = $did;
+    $legacyTable = '';
+    $legacyId = null;
     insert($pdo, 'disbursement_approvals', [
         'disbursement_id' => $did, 'level' => 'ACCOUNTANT', 'action' => 'APPROVED',
         'user_id' => 6, 'note' => 'تمت المراجعة المحاسبية', 'acted_at' => "2026-11-{$day} 09:00:00",
@@ -512,7 +514,7 @@ foreach ($disbursements as $i => $d) {
         'created_at' => "2026-11-{$day} 10:00:00",
     ]);
     if ($type === 'OPERATING_EXPENSE') {
-        insert($pdo, 'operating_expenses', [
+        $oeId = insert($pdo, 'operating_expenses', [
             'expense_number' => 'EXP-202611' . str_pad((string)($i + 1), 5, '0', STR_PAD_LEFT),
             'expense_category_id' => $cat, 'expense_date' => "2026-11-{$day}",
             'amount' => $amount, 'amount_in_base_currency' => $amount, 'currency' => 'USD',
@@ -522,6 +524,8 @@ foreach ($disbursements as $i => $d) {
             'disbursement_id' => $did, 'created_by' => 6, 'updated_by' => 1,
             'created_at' => "2026-11-{$day} 08:00:00",
         ]);
+        $legacyTable = 'operating_expenses';
+        $legacyId = $oeId;
     }
     if ($type === 'PATIENT_REFUND') {
         $refSeq++;
@@ -537,7 +541,31 @@ foreach ($disbursements as $i => $d) {
         $receivablePayments[] = ['id' => $rid, 'amount' => $amount, 'day' => $day,
             'patient' => $pid, 'invoice' => null, 'type' => 'REFUND',
             'number' => $rno, 'method' => 'CASH', 'outgoing' => true, 'disbursement' => $did];
+        $legacyTable = 'receivables';
+        $legacyId = $rid;
     }
+    if ($type === 'SUPPLIER_PAYMENT') {
+        $legacyTable = 'suppliers';
+        $legacyId = $supplier;
+    }
+    if ($type === 'SALARY_PAYMENT') {
+        $legacyTable = 'employees';
+        $legacyId = 3 + $i - 10;
+    }
+
+    // قيد محاسبي متوازن لكل سند صرف (مدين المصروف / دائن النقد)
+    foreach (['DEBIT', 'CREDIT'] as $entryType) {
+        insert($pdo, 'accounting_entries', [
+            'reference_type' => 'DISBURSEMENT', 'reference_id' => $did,
+            'amount' => $amount, 'entry_type' => $entryType,
+            'description' => $entryType === 'DEBIT'
+                ? ("مدين سند الصرف {$no} — " . $desc)
+                : ("دائن سند الصرف {$no} — النقد / البنك"),
+            'entry_date' => "2026-11-{$day}", 'created_by' => 6, 'updated_by' => 1,
+            'created_at' => "2026-11-{$day} 11:00:00",
+        ]);
+    }
+    update($pdo, 'disbursements', $did, ['legacy_table' => $legacyTable, 'legacy_id' => $legacyId]);
 }
 
 // ------------------------------------------------------------------
