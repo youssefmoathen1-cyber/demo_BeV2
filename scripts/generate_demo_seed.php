@@ -72,7 +72,7 @@ $clear = [
     'invoice_payments', 'invoice_items', 'invoices', 'visit_procedures', 'visit_services',
     'patient_visits', 'patient_teeth', 'patient_credits', 'patient_credit_consumptions',
     'receivables', 'payments', 'disbursements', 'disbursement_approvals',
-    'operating_expenses', 'accounting_entries', 'patients', 'employees', 'users', 'audit_logs',
+    'operating_expenses', 'accounting_entries', 'cash_closings', 'patients', 'employees', 'users', 'audit_logs',
     'roles', 'role_permissions', 'modules', 'departments', 'services',
     'payment_methods', 'payment_types', 'expense_categories', 'salary_systems',
     'shifts', 'system_settings', 'branches', 'currencies', 'exchange_rates',
@@ -629,6 +629,34 @@ if (existsColumn($pdo, 'audit_logs', 'ip_address')) {
             'created_at' => '2026-11-28 12:00:00',
         ]);
     }
+}
+
+// إقفالات الصندوق للأيام الثلاثة الأخيرة التي فيها حركات
+foreach (['26', '27', '28'] as $dayPart) {
+    $day = "2026-11-{$dayPart}";
+    $cnt = $pdo->prepare("SELECT
+        (SELECT COUNT(*) FROM receivables WHERE DATE(payment_date)=? AND deleted_at IS NULL) +
+        (SELECT COUNT(*) FROM disbursements WHERE voucher_date=? AND deleted_at IS NULL AND status='PAID') +
+        (SELECT COUNT(*) FROM operating_expenses WHERE expense_date=? AND deleted_at IS NULL AND approval_status='APPROVED')");
+    $cnt->execute([$day, $day, $day]);
+    if (!(int)$cnt->fetchColumn()) continue;
+    $q = $pdo->prepare("SELECT COALESCE(SUM(amount_in_usd),0) FROM receivables
+        WHERE DATE(payment_date)=? AND deleted_at IS NULL AND status='COMPLETED'
+          AND transaction_type IN ('PAYMENT','ADVANCE')
+          AND id NOT IN (SELECT receivable_id FROM patient_credit_consumptions WHERE receivable_id IS NOT NULL)");
+    $q->execute([$day]);
+    $in = (float)$q->fetchColumn();
+    $q = $pdo->prepare("SELECT COALESCE(SUM(amount_in_base_currency),0) FROM disbursements
+        WHERE voucher_date=? AND deleted_at IS NULL AND status='PAID'");
+    $q->execute([$day]);
+    $out = (float)$q->fetchColumn();
+    $net = round($in - $out, 2);
+    insert($pdo, 'cash_closings', [
+        'closing_date' => $day, 'status' => 'CLOSED', 'opening_balance' => 0,
+        'expected_in' => $in, 'expected_out' => $out, 'expected_net' => $net,
+        'counted_total' => $net, 'variance' => 0, 'closing_balance' => $net,
+        'notes' => 'إقفال تجريبي — نسخة إدلب', 'created_by' => 1, 'closed_by' => 1, 'closed_at' => $day . ' 23:59:00',
+    ]);
 }
 
 $pdo->exec('SET FOREIGN_KEY_CHECKS=1');

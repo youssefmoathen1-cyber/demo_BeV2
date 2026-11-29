@@ -20,7 +20,7 @@ $tables = [
     'patient_visits', 'visit_procedures', 'invoices', 'invoice_items',
     'invoice_payments', 'receivables', 'payments', 'patient_credits',
     'patient_credit_consumptions', 'disbursements', 'disbursement_approvals',
-    'operating_expenses', 'audit_logs', 'invoice_number_sequence',
+    'operating_expenses', 'cash_closings', 'accounting_entries', 'audit_logs', 'invoice_number_sequence',
 ];
 
 $cmd = [$dump, '-u', $user];
