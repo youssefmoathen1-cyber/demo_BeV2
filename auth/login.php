@@ -207,11 +207,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     } else {
                         $attempts = $user['login_attempts'] + 1;
                         if ($attempts >= 5) {
-                            // تجاوز الحد => حظر لمدة 5 دقائق
-                            $blockUntil = date('Y-m-d H:i:s', $now + 300);
+                            // تجاوز الحد => حظر لمدة 15 دقيقة (يُعاد تفعيله تلقائياً بعد انتهاء المدة)
+                            $blockUntil = date('Y-m-d H:i:s', $now + 900);
                             $pdo->prepare("UPDATE users SET login_attempts = ?, locked_until = ?, last_failed_login = NOW() WHERE id = ?")
                                 ->execute([$attempts, $blockUntil, $user['id']]);
-                            $error = "تم حظر الحساب لمدة 5 دقائق بسبب تجاوز عدد المحاولات المسموح بها.";
+                            $error = "تم حظر الحساب لمدة 15 دقيقة بسبب تجاوز عدد المحاولات المسموح بها.";
                         } else {
                             $pdo->prepare("UPDATE users SET login_attempts = ?, last_failed_login = NOW() WHERE id = ?")
                                 ->execute([$attempts, $user['id']]);
