@@ -38,12 +38,12 @@ foreach ($expected as $table => $want) {
 
 $checks = [
     'ربط السندات بحركات الدفع' => "SELECT COUNT(*) FROM receivables WHERE payment_id IS NOT NULL",
+    'سندات غير مربوطة بحركاتها' => "SELECT COUNT(*) FROM receivables r WHERE r.id IN (SELECT receivable_id FROM payments WHERE receivable_id IS NOT NULL) AND r.payment_id IS NULL",
     'فواتير متوازنة (paid+remaining=total)' => "SELECT COUNT(*) FROM invoices WHERE ABS(paid_amount + remaining_amount - total_amount) > 0.001",
-    'Trigger منع الازدواجية' => "SELECT COUNT(*) FROM information_schema.triggers WHERE trigger_schema=DATABASE() AND trigger_name='trg_payments_link_receivable'",
 ];
 foreach ($checks as $label => $sql) {
     $v = (int)$pdo->query($sql)->fetchColumn();
-    $ok = ($label === 'فواتير متوازنة (paid+remaining=total)') ? $v === 0 : $v > 0;
+    $ok = in_array($label, ['سندات غير مربوطة بحركاتها', 'فواتير متوازنة (paid+remaining=total)'], true) ? $v === 0 : $v > 0;
     if (!$ok) $fail++;
     echo ($ok ? '✅' : '❌') . " {$label}: {$v}\n";
 }
