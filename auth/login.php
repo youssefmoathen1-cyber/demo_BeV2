@@ -259,6 +259,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             --primary-start: #667eea;
             --primary-end: #764ba2;
             --accent-cyan: #00d4ff;
+            --sky-blue: #38bdf8;
             --accent-pink: #ff6b9d;
             --dental-blue: #2c7da0;
             --dental-light: #61a5c2;
@@ -828,10 +829,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             background: var(--input-bg);
             border: 1px solid var(--glass-border);
             border-left: none;
-            border-radius: 14px 0 0 14px !important;
-            color: var(--text-secondary);
+            border-radius: 0 14px 14px 0 !important;
+            color: var(--sky-blue);
             transition: all 0.3s ease;
             padding: 0.75rem 1rem;
+        }
+        .input-group-text i,
+        #togglePassword i,
+        .form-label i {
+            color: var(--sky-blue);
         }
 
         .form-control {
@@ -858,9 +864,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
 
         .input-group:focus-within .input-group-text {
-            border-color: rgba(102, 126, 234, 0.6);
-            color: var(--accent-cyan);
-            background: rgba(102, 126, 234, 0.1);
+            border-color: rgba(56, 189, 248, 0.7);
+            color: var(--sky-blue);
+            background: rgba(56, 189, 248, 0.12);
         }
 
         .form-control:focus::placeholder {
@@ -870,17 +876,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         #togglePassword {
             background: var(--input-bg);
             border: 1px solid var(--glass-border);
-            border-right: none !important;
-            border-radius: 0 14px 14px 0 !important;
-            color: var(--text-secondary);
+            border-left: none !important;
+            border-radius: 14px 0 0 14px !important;
+            color: var(--sky-blue);
             transition: all 0.3s ease;
             padding: 0.75rem 1rem;
         }
 
         #togglePassword:hover {
             background: rgba(255, 255, 255, 0.2);
-            color: var(--accent-cyan);
-            border-color: rgba(102, 126, 234, 0.6);
+            color: var(--sky-blue);
+            border-color: rgba(56, 189, 248, 0.7);
         }
 
         .form-check {
