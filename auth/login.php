@@ -834,10 +834,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             transition: all 0.3s ease;
             padding: 0.75rem 1rem;
         }
-        .input-group-text i,
-        #togglePassword i,
-        .form-label i {
-            color: var(--sky-blue);
+        .login-card .input-group-text i,
+        .login-card #togglePassword i,
+        .login-card .form-label i {
+            color: var(--sky-blue) !important;
         }
 
         .form-control {
