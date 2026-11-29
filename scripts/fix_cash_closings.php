@@ -17,9 +17,9 @@ for ($i = 1; $i <= 3; $i++) {
     $tx = (int)$q->fetchColumn();
     if ($tx === 0) continue;
 
-    $q = $pdo->prepare("SELECT COUNT(*) FROM cash_closings WHERE closing_date=? AND status='CLOSED' AND deleted_at IS NULL");
+    $q = $pdo->prepare("SELECT id, status FROM cash_closings WHERE closing_date=? AND deleted_at IS NULL LIMIT 1");
     $q->execute([$day]);
-    if ((int)$q->fetchColumn()) continue;
+    $existing = $q->fetch(PDO::FETCH_ASSOC);
 
     $q = $pdo->prepare("SELECT COALESCE(SUM(amount_in_usd),0) FROM receivables
         WHERE DATE(payment_date)=? AND deleted_at IS NULL AND status='COMPLETED'
@@ -34,11 +34,18 @@ for ($i = 1; $i <= 3; $i++) {
     $out = (float)$q->fetchColumn();
     $net = round($in - $out, 2);
 
-    $pdo->prepare("INSERT INTO cash_closings
-        (closing_date, status, opening_balance, expected_in, expected_out, expected_net,
-         counted_total, variance, closing_balance, notes, created_by, closed_by, closed_at)
-        VALUES (?, 'CLOSED', 0, ?, ?, ?, ?, 0, ?, ?, 1, 1, NOW())")
-        ->execute([$day, $in, $out, $net, $net, $net, 'إقفال تجريبي — نسخة إدلب']);
+    $data = [$in, $out, $net, $net, $net];
+    if ($existing) {
+        $pdo->prepare("UPDATE cash_closings SET status='CLOSED', expected_in=?, expected_out=?,
+            expected_net=?, counted_total=?, closing_balance=?, closed_by=1, closed_at=NOW(),
+            notes='إقفال تجريبي — نسخة إدلب' WHERE id=?")->execute([...$data, $existing['id']]);
+    } else {
+        $pdo->prepare("INSERT INTO cash_closings
+            (closing_date, status, opening_balance, expected_in, expected_out, expected_net,
+             counted_total, variance, closing_balance, notes, created_by, closed_by, closed_at)
+            VALUES (?, 'CLOSED', 0, ?, ?, ?, ?, 0, ?, ?, 1, 1, NOW())")
+            ->execute([$day, ...$data, 'إقفال تجريبي — نسخة إدلب']);
+    }
     $created++;
 }
 echo date('Y-m-d H:i:s') . " — cash closings created: {$created}\n";
