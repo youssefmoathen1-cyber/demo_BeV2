@@ -6,7 +6,7 @@ if (!defined('ACCESS_ALLOWED')) {
 $current_year = date('Y');
 
 // قيم افتراضية احتياطية فقط (تُستبدل ببيانات جدول system_settings)
-$footer_name = 'Structure Hospital';
+$footer_name = 'نظام MMC التجريبي';
 $footer_version = '1.0.0';
 $footer_email = '';
 $footer_phone = '';
@@ -93,6 +93,14 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.modal').forEach(function(m) {
         if (m.parentNode !== document.body) document.body.appendChild(m);
     });
+    // تلميحات Bootstrap للأزرار التي تحوي title بدل التلميح الأصلي البطيء
+    if (window.bootstrap && bootstrap.Tooltip) {
+        document.querySelectorAll('[data-bs-toggle="tooltip"], .tp-btn[title], .action-btn[title], .header-icon-btn[title], .header-user-btn[title], .btn[title]').forEach(function(el) {
+            if (!bootstrap.Tooltip.getInstance(el)) {
+                new bootstrap.Tooltip(el, { trigger: 'hover focus' });
+            }
+        });
+    }
 });
 </script>
 </body>

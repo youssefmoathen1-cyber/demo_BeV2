@@ -32,8 +32,9 @@ if (!function_exists('getUserNotificationData')) {
             // استعلام مبسط وأسرع للمحادثات ذات الرسائل غير المقروءة
             $stmt = $pdo->prepare("
                 SELECT c.id, c.title,
-                       m.content, m.created_at, m.sender_id,
-                       sender.username as sender_name
+                       MAX(m.content) as content, MAX(m.created_at) as created_at,
+                       MAX(m.sender_id) as sender_id,
+                       MAX(sender.username) as sender_name
                 FROM conversations c
                 JOIN conversation_participants cp ON c.id = cp.conversation_id AND cp.user_id = ? AND cp.left_at IS NULL
                 JOIN messages m ON m.conversation_id = c.id
@@ -41,8 +42,8 @@ if (!function_exists('getUserNotificationData')) {
                 LEFT JOIN users sender ON m.sender_id = sender.id
                 WHERE c.status = 'active' AND m.is_deleted = 0
                   AND m.sender_id != ? AND mr.id IS NULL
-                GROUP BY c.id
-                ORDER BY m.created_at DESC
+                GROUP BY c.id, c.title
+                ORDER BY created_at DESC
                 LIMIT 10
             ");
             $stmt->execute([$user_id, $user_id, $user_id]);

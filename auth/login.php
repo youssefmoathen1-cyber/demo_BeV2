@@ -1264,7 +1264,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <small>
                         <i class="fas fa-code"></i> 
                         تطوير وتصميم: المهندس <strong>يوسف أحمد مؤذن</strong><br>
-                        <i class="fas fa-building ms-1"></i> المؤذن للبرمجيات: <strong>00352681571008</strong>
+                        <i class="fas fa-building ms-1"></i> المؤذن للبرمجيات: <strong>00352681571008</strong><br>
+                        <i class="fas fa-envelope ms-1"></i> <strong>mirage4pv@gmail.com</strong><br>
+                        <i class="fab fa-whatsapp ms-1"></i> <strong>+963939825865</strong>
                     </small>
                 </div>
             </form>
